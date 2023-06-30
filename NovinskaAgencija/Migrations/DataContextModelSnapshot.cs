@@ -49,7 +49,7 @@ namespace NovinskaAgencija.Migrations
                     b.Property<DateTime>("PublishDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("ReporterId")
+                    b.Property<int?>("ReporterId")
                         .HasColumnType("int");
 
                     b.Property<string>("Title")
@@ -221,6 +221,9 @@ namespace NovinskaAgencija.Migrations
                     b.Property<string>("ImageUrl")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<string>("JurassicAccount")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -261,8 +264,7 @@ namespace NovinskaAgencija.Migrations
                     b.HasOne("NovinskaAgencija.data.model.Reporter", "Reporter")
                         .WithMany("Clanak")
                         .HasForeignKey("ReporterId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Oblast");
 
@@ -312,8 +314,7 @@ namespace NovinskaAgencija.Migrations
 
             modelBuilder.Entity("NovinskaAgencija.data.model.Clanak", b =>
                 {
-                    b.Navigation("Placanje")
-                        .IsRequired();
+                    b.Navigation("Placanje");
                 });
 
             modelBuilder.Entity("NovinskaAgencija.data.model.Oblast", b =>
